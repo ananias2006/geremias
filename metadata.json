@@ -1,0 +1,6 @@
+{
+  "name": "F1 AUTO CENTER",
+  "description": "Auto Center em Ibaiti e região especializado em manutenção automotiva, pneus, freios, troca de óleo, alinhamento, balanceamento e ar-condicionado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --f1-black: #050505;
+    --f1-graphite: #171717;
+    --f1-red: #ed101b;
+    --f1-silver: #c5c7cc;
+    --f1-white: #ffffff;
+  }
+
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.font-telemetry {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle carbon-fiber weave texture without hard borders */
+.bg-carbon-weave {
+  background-image:
+    linear-gradient(27deg, rgba(255, 255, 255, 0.018) 5px, transparent 5px),
+    linear-gradient(207deg, rgba(255, 255, 255, 0.018) 5px, transparent 5px),
+    linear-gradient(27deg, rgba(255, 255, 255, 0.01) 5px, transparent 5px),
+    linear-gradient(207deg, rgba(255, 255, 255, 0.01) 5px, transparent 5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.008) 10px, transparent 10px);
+  background-size: 20px 20px;
+  background-position: 0 5px, 10px 0, 0 10px, 10px 5px, 0 0;
+}
+
+/* Marquee animation for the horizontal service strip */
+@keyframes f1-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-f1-marquee {
+  animation: f1-marquee 34s linear infinite;
+}
+
+.animate-f1-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle crimson racing light sweep */
+@keyframes f1-red-pulse-glow {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(1.06);
+  }
+}
+
+.animate-red-ambient {
+  animation: f1-red-pulse-glow 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-f1-marquee,
+  .animate-red-ambient {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
